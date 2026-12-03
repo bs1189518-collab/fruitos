@@ -19,6 +19,13 @@ jobs:
           tar -xf "$kit"
           ls -la fruitos-linux
 
+      - name: Corrigir lista de pacotes (grub)
+        run: |
+          f=fruitos-linux/config/package-lists/fruitos.list.chroot
+          sed -i -e '/^grub-pc$/d' -e '/^grub-efi-amd64$/d' -e '/^grub-efi-amd64-bin$/d' "$f"
+          printf 'grub-pc\ngrub-efi-amd64-bin\n' >> "$f"
+          grep -n grub "$f"
+
       - name: Liberar espaco em disco
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
